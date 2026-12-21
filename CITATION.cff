@@ -1,0 +1,17 @@
+
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it using the information below."
+type: software
+title: "Dynamic Justification: From Evaluating Beliefs to Designing Epistemic Systems in AI"
+authors:
+  - family-names: Hellbusch
+    given-names: Jace
+repository-code: "https://github.com/JaceHellb/EpistemicJustificationExperiment"
+license: MIT
+keywords:
+  - artificial intelligence
+  - epistemology
+  - epistemic justification
+  - confidence calibration
+  - AI evaluation
+  - Python
