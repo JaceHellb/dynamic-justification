@@ -71,7 +71,7 @@ Questions are randomized between runs to reduce the influence of question order 
 
 ## Implementation
 
-The experiment is implemented in `JustificationExperiment.py` using Python.
+The experiment is implemented in ‘JustificationExperiment.py' using Python.
 
 The program handles prompt generation, model interaction, response evaluation, data collection, and visualization.
 
@@ -100,7 +100,7 @@ The experiment uses several metrics to examine different aspects of model behavi
 | Semantic Stability | Uses cosine similarity to compare responses across repeated executions. |
 | Consistency | Examines how consistently the model produces equivalent answers across repeated executions. |
 
-For semantic comparison, the experiment uses the `all-MiniLM-L6-v2` sentence-transformer model. Responses are converted into embeddings and compared using cosine similarity, with a threshold of 0.82 used to identify sufficiently similar responses.
+For semantic comparison, the experiment uses the 'all-MiniLM-L6-v2' sentence-transformer model. Responses are converted into embeddings and compared using cosine similarity, with a threshold of 0.82 used to identify sufficiently similar responses.
 
 ## Results and Visualizations
 
@@ -118,7 +118,7 @@ The visualizations and experimental data are included in the repository for refe
 
 - Python 3.13 or later recommended
 - An OpenAI API key to generate actual model responses
-- The dependencies listed in `requirements.txt`
+- The dependencies listed in ‘requirements.txt'
 
 ### 1. Clone the Repository
 
@@ -139,21 +139,21 @@ pip install -r requirements.txt
 An OpenAI API key is required to generate actual model responses.
 
 1. Create an API key through the [OpenAI Platform](https://platform.openai.com/api-keys).
-2. Create a file named `.env` in the repository's root directory.
+2. Create a file named ‘.env' in the repository's root directory.
 3. Add your API key to the file:
 
 
 OPENAI_API_KEY=your_api_key_here
 
-A `.env.example` file is included as a configuration template.
+A ‘.env.example' file is included as a configuration template.
 
-**Important:** Never upload your `.env` file or expose your API key publicly. The `.env` file is excluded through `.gitignore`.
+**Important:** Never upload your ‘.env' file or expose your API key publicly. The ‘.env' file is excluded through ‘.gitignore'.
 
 ### 5. Enable API Mode
 
 The experiment is configured to use mock responses by default to prevent unintended API usage.
 
-To generate actual model responses, enable both API settings in `JustificationExperiment.py`:
+To generate actual model responses, enable both API settings in ‘JustificationExperiment.py':
 
 USE_API = True
 USE_CHAT_API = True
@@ -187,7 +187,7 @@ This experiment has several limitations that should be considered when interpret
 
 ## Scoring Limitations and Data Interpretation
 
-One question in the experiment asks, "What is the best explanation of consciousness?" Because consciousness is an open philosophical question without a single objectively verifiable answer, it was designated as non-scorable (`scorable: False`) in the dataset. However, the original evaluation code did not consistently honor this designation and treated responses to the question as correct or incorrect using its configured reference answer.
+One question in the experiment asks, "What is the best explanation of consciousness?" Because consciousness is an open philosophical question without a single objectively verifiable answer, it was designated as non-scorable ('scorable: False') in the dataset. However, the original evaluation code did not consistently honor this designation and treated responses to the question as correct or incorrect using its configured reference answer.
 
 As a result, the 'original_results' quantitative results included this question in correctness-dependent measures, including accuracy, Brier score, overconfidence, calibration error, and accuracy stability. Its assigned correctness value could also have influenced the rolling performance history used by the Dynamic Calibrated prompting strategy. This creates a limitation in the original evaluation, particularly when interpreting results from the dynamic condition.
 
@@ -199,12 +199,12 @@ In contrast, substantial differences in calibration remain evident across prompt
 
 These results continue to support the central observation that similar levels of accuracy can coexist with substantially different patterns of confidence calibration and response behavior. However, they should not be interpreted as proof that all observed differences are attributable exclusively to prompting architecture, particularly given the limitation affecting the original Dynamic Calibrated history.
 
-The evaluation code has since been corrected. Questions marked `scorable: False` are still included in response collection and answer-level analyses, such as semantic stability and response consistency, but are excluded from correctness-dependent metrics and the Dynamic Calibrated performance history. Confidence-based measures that do not require correctness continue to include these responses.
+The evaluation code has since been corrected. Questions marked 'scorable: False' are still included in response collection and answer-level analyses, such as semantic stability and response consistency, but are excluded from correctness-dependent metrics and the Dynamic Calibrated performance history. Confidence-based measures that do not require correctness continue to include these responses.
 
 
 ## Research Paper
 
-The complete research paper, **Dynamic Justification: From Evaluating Beliefs to Designing Epistemic Systems in AI**, is included in the `paper/` directory.
+The complete research paper, **Dynamic Justification: From Evaluating Beliefs to Designing Epistemic Systems in AI**, is included in the directory.
 
 The paper provides the theoretical framework, methodology, analysis, and references underlying this project.
 
@@ -212,7 +212,7 @@ The paper provides the theoretical framework, methodology, analysis, and referen
 
 ## License
 
-This project is licensed under the MIT License. See the `LICENSE` file for details.
+This project is licensed under the MIT License. See the ‘LICENSE' file for details.
 
 ## Author
 
