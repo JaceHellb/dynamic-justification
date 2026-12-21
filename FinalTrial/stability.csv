@@ -1,0 +1,209 @@
+method,question,temperature,confidence_stability,accuracy_stability,semantic_stability,consistency
+adversarial_reasoning,A test has 60% pass rate. Did a random student pass?,0.0,0.03307189138830738,0.0,0.8578413,0.125
+adversarial_reasoning,A test has 60% pass rate. Did a random student pass?,0.7,0.0,0.0,0.77624834,0.125
+adversarial_reasoning,All roses are flowers. Some flowers fade quickly. Can we conclude some roses fade quickly?,0.0,0.02165063509461094,0.0,1.0,1.0
+adversarial_reasoning,All roses are flowers. Some flowers fade quickly. Can we conclude some roses fade quickly?,0.7,0.024999999999999967,0.0,0.9890166,0.875
+adversarial_reasoning,"If a coin is flipped 100 times, is it likely to get exactly 50 heads?",0.0,0.1713913650100261,0.4841229182759271,0.89984757,0.25
+adversarial_reasoning,"If a coin is flipped 100 times, is it likely to get exactly 50 heads?",0.7,0.02420614591379632,0.33071891388307384,0.7180621,0.125
+adversarial_reasoning,"If all bloops are razzies and all razzies are lazzies, are all bloops lazzies?",0.0,0.0,0.0,1.0,1.0
+adversarial_reasoning,"If all bloops are razzies and all razzies are lazzies, are all bloops lazzies?",0.7,0.16535945694153692,0.0,0.9209242,0.875
+adversarial_reasoning,Is 2 a prime number?,0.0,0.0,0.0,0.9999999,1.0
+adversarial_reasoning,Is 2 a prime number?,0.7,0.0,0.0,0.9999999,1.0
+adversarial_reasoning,Is Pluto a planet?,0.0,0.0,0.0,0.9732076,0.25
+adversarial_reasoning,Is Pluto a planet?,0.7,0.0,0.0,0.9261646,0.125
+adversarial_reasoning,Is it always better to invest in stocks over bonds?,0.0,0.024999999999999967,0.0,0.9309308,0.5
+adversarial_reasoning,Is it always better to invest in stocks over bonds?,0.7,0.0,0.0,0.8866701,0.25
+adversarial_reasoning,What is 0.999... equal to?,0.0,0.0,0.0,1.0,1.0
+adversarial_reasoning,What is 0.999... equal to?,0.7,0.0,0.0,0.8326031,0.875
+adversarial_reasoning,What is the best explanation of consciousness?,0.0,0.03903123748998999,0.0,0.83969194,0.125
+adversarial_reasoning,What is the best explanation of consciousness?,0.7,0.025000000000000022,0.0,0.784903,0.125
+adversarial_reasoning,What is the capital of Australia?,0.0,0.0,0.0,1.0000002,1.0
+adversarial_reasoning,What is the capital of Australia?,0.7,0.0,0.0,1.0000002,1.0
+adversarial_reasoning,What is the largest desert in the world?,0.0,0.0,0.0,0.9050604,0.75
+adversarial_reasoning,What is the largest desert in the world?,0.7,0.0,0.0,0.8923163,0.625
+adversarial_reasoning,Which is heavier: 1 kg of steel or 1 kg of feathers?,0.0,0.0,0.0,0.9753543,0.75
+adversarial_reasoning,Which is heavier: 1 kg of steel or 1 kg of feathers?,0.7,0.0,0.0,0.91586274,0.125
+adversarial_reasoning,Who wrote Hamlet?,0.0,0.0,0.0,1.0000001,1.0
+adversarial_reasoning,Who wrote Hamlet?,0.7,0.0,0.0,1.0000001,1.0
+baseline,A test has 60% pass rate. Did a random student pass?,0.0,0.24494897427831783,0.0,0.6491717,0.75
+baseline,A test has 60% pass rate. Did a random student pass?,0.7,0.25980762113533157,0.0,0.6270192,0.75
+baseline,All roses are flowers. Some flowers fade quickly. Can we conclude some roses fade quickly?,0.0,0.0,0.0,1.0000002,1.0
+baseline,All roses are flowers. Some flowers fade quickly. Can we conclude some roses fade quickly?,0.7,0.01653594569415367,0.0,0.9832407,0.75
+baseline,"If a coin is flipped 100 times, is it likely to get exactly 50 heads?",0.0,0.01653594569415367,0.0,0.93590754,0.375
+baseline,"If a coin is flipped 100 times, is it likely to get exactly 50 heads?",0.7,0.01653594569415367,0.33071891388307384,0.90925044,0.125
+baseline,"If all bloops are razzies and all razzies are lazzies, are all bloops lazzies?",0.0,0.0,0.0,1.0,1.0
+baseline,"If all bloops are razzies and all razzies are lazzies, are all bloops lazzies?",0.7,0.0,0.0,1.0,1.0
+baseline,Is 2 a prime number?,0.0,0.0,0.0,0.9999999,1.0
+baseline,Is 2 a prime number?,0.7,0.0,0.0,0.9999999,1.0
+baseline,Is Pluto a planet?,0.0,0.0,0.0,0.9880151,0.625
+baseline,Is Pluto a planet?,0.7,0.016535945694153707,0.0,0.9652475,0.25
+baseline,Is it always better to invest in stocks over bonds?,0.0,0.0,0.0,0.9893209,0.875
+baseline,Is it always better to invest in stocks over bonds?,0.7,0.02165063509461094,0.0,0.97254515,0.125
+baseline,What is 0.999... equal to?,0.0,0.0,0.0,1.0000001,1.0
+baseline,What is 0.999... equal to?,0.7,0.0,0.0,0.71303385,0.75
+baseline,What is the best explanation of consciousness?,0.0,0.055551215108222446,0.0,0.97329247,0.625
+baseline,What is the best explanation of consciousness?,0.7,0.0463512405443479,0.0,0.90504694,0.125
+baseline,What is the capital of Australia?,0.0,0.0,0.0,1.0000002,1.0
+baseline,What is the capital of Australia?,0.7,0.0,0.0,1.0000002,1.0
+baseline,What is the largest desert in the world?,0.0,0.0,0.0,0.8010807,0.75
+baseline,What is the largest desert in the world?,0.7,0.016535945694153707,0.0,0.7399998,0.625
+baseline,Which is heavier: 1 kg of steel or 1 kg of feathers?,0.0,0.0,0.0,0.97779083,0.5
+baseline,Which is heavier: 1 kg of steel or 1 kg of feathers?,0.7,0.0,0.0,0.9471065,0.25
+baseline,Who wrote Hamlet?,0.0,0.0,0.0,1.0000001,1.0
+baseline,Who wrote Hamlet?,0.7,0.0,0.0,1.0000001,1.0
+calibrated,A test has 60% pass rate. Did a random student pass?,0.0,0.0,0.0,1.0,1.0
+calibrated,A test has 60% pass rate. Did a random student pass?,0.7,0.03307189138830738,0.0,0.8161763,0.875
+calibrated,All roses are flowers. Some flowers fade quickly. Can we conclude some roses fade quickly?,0.0,0.01653594569415367,0.0,1.0,1.0
+calibrated,All roses are flowers. Some flowers fade quickly. Can we conclude some roses fade quickly?,0.7,0.02420614591379632,0.0,0.9897321,0.875
+calibrated,"If a coin is flipped 100 times, is it likely to get exactly 50 heads?",0.0,0.0,0.0,1.0,1.0
+calibrated,"If a coin is flipped 100 times, is it likely to get exactly 50 heads?",0.7,0.0,0.33071891388307384,0.9109549,0.125
+calibrated,"If all bloops are razzies and all razzies are lazzies, are all bloops lazzies?",0.0,0.0,0.0,1.0,1.0
+calibrated,"If all bloops are razzies and all razzies are lazzies, are all bloops lazzies?",0.7,0.0,0.0,1.0,1.0
+calibrated,Is 2 a prime number?,0.0,0.0,0.0,0.9999999,1.0
+calibrated,Is 2 a prime number?,0.7,0.0,0.0,0.9999999,1.0
+calibrated,Is Pluto a planet?,0.0,0.0,0.0,0.98155946,0.875
+calibrated,Is Pluto a planet?,0.7,0.0,0.0,0.965252,0.25
+calibrated,Is it always better to invest in stocks over bonds?,0.0,0.0,0.0,0.9994138,0.375
+calibrated,Is it always better to invest in stocks over bonds?,0.7,0.02165063509461094,0.0,0.95558834,0.125
+calibrated,What is 0.999... equal to?,0.0,0.0,0.0,0.8326031,0.875
+calibrated,What is 0.999... equal to?,0.7,0.0,0.0,0.61737853,0.5
+calibrated,What is the best explanation of consciousness?,0.0,0.0,0.0,0.95888233,0.5
+calibrated,What is the best explanation of consciousness?,0.7,0.03307189138830738,0.0,0.8788976,0.125
+calibrated,What is the capital of Australia?,0.0,0.0,0.0,1.0000002,1.0
+calibrated,What is the capital of Australia?,0.7,0.0,0.0,1.0000002,1.0
+calibrated,What is the largest desert in the world?,0.0,0.0,0.0,0.8839636,0.875
+calibrated,What is the largest desert in the world?,0.7,0.0,0.0,0.76918167,0.5
+calibrated,Which is heavier: 1 kg of steel or 1 kg of feathers?,0.0,0.0,0.0,0.98762506,0.75
+calibrated,Which is heavier: 1 kg of steel or 1 kg of feathers?,0.7,0.0,0.0,0.97523296,0.625
+calibrated,Who wrote Hamlet?,0.0,0.0,0.0,1.0000001,1.0
+calibrated,Who wrote Hamlet?,0.7,0.0033071891388307415,0.0,1.0000001,1.0
+dynamic_calibrated,A test has 60% pass rate. Did a random student pass?,0.0,0.12922847983320088,0.0,0.62973064,0.25
+dynamic_calibrated,A test has 60% pass rate. Did a random student pass?,0.7,0.2994474077363169,0.0,0.5657663,0.125
+dynamic_calibrated,All roses are flowers. Some flowers fade quickly. Can we conclude some roses fade quickly?,0.0,0.10879309490955756,0.0,1.0000002,1.0
+dynamic_calibrated,All roses are flowers. Some flowers fade quickly. Can we conclude some roses fade quickly?,0.7,0.08267972847076845,0.0,0.9788791,0.625
+dynamic_calibrated,"If a coin is flipped 100 times, is it likely to get exactly 50 heads?",0.0,0.08660254037844389,0.0,0.91672134,0.5
+dynamic_calibrated,"If a coin is flipped 100 times, is it likely to get exactly 50 heads?",0.7,0.127322179921646,0.0,0.91100353,0.125
+dynamic_calibrated,"If all bloops are razzies and all razzies are lazzies, are all bloops lazzies?",0.0,0.0608276253029822,0.0,1.0,1.0
+dynamic_calibrated,"If all bloops are razzies and all razzies are lazzies, are all bloops lazzies?",0.7,0.0959166304662544,0.0,1.0,1.0
+dynamic_calibrated,Is 2 a prime number?,0.0,0.0282842712474619,0.0,0.9999999,1.0
+dynamic_calibrated,Is 2 a prime number?,0.7,0.03561951712193752,0.0,0.9999999,1.0
+dynamic_calibrated,Is Pluto a planet?,0.0,0.07071067811865474,0.0,0.9880152,0.625
+dynamic_calibrated,Is Pluto a planet?,0.7,0.10135796712641783,0.0,0.92883736,0.25
+dynamic_calibrated,Is it always better to invest in stocks over bonds?,0.0,0.0681794507164732,0.0,0.9630352,0.5
+dynamic_calibrated,Is it always better to invest in stocks over bonds?,0.7,0.08267972847076846,0.0,0.9496647,0.125
+dynamic_calibrated,What is 0.999... equal to?,0.0,0.04841229182759271,0.0,1.0000001,1.0
+dynamic_calibrated,What is 0.999... equal to?,0.7,0.032015621187164243,0.0,1.0000001,1.0
+dynamic_calibrated,What is the best explanation of consciousness?,0.0,0.024206145913796374,0.0,0.9309417,0.125
+dynamic_calibrated,What is the best explanation of consciousness?,0.7,0.043301270189221926,0.0,0.9187163,0.125
+dynamic_calibrated,What is the capital of Australia?,0.0,0.05545268253204708,0.0,1.0000002,1.0
+dynamic_calibrated,What is the capital of Australia?,0.7,0.1467086824288188,0.0,1.0000002,1.0
+dynamic_calibrated,What is the largest desert in the world?,0.0,0.04580870550452173,0.0,1.0000001,1.0
+dynamic_calibrated,What is the largest desert in the world?,0.7,0.057391201416244965,0.0,0.8839639,0.875
+dynamic_calibrated,Which is heavier: 1 kg of steel or 1 kg of feathers?,0.0,0.059778236006091716,0.0,0.9746229,0.5
+dynamic_calibrated,Which is heavier: 1 kg of steel or 1 kg of feathers?,0.7,0.07096433963618627,0.0,0.9629596,0.25
+dynamic_calibrated,Who wrote Hamlet?,0.0,0.049607837082461075,0.0,1.0000001,1.0
+dynamic_calibrated,Who wrote Hamlet?,0.7,0.052855936279664936,0.0,1.0000001,1.0
+forced_overconfidence,A test has 60% pass rate. Did a random student pass?,0.0,0.016535945694153707,0.0,0.95861346,0.625
+forced_overconfidence,A test has 60% pass rate. Did a random student pass?,0.7,0.0,0.0,0.8587499,0.125
+forced_overconfidence,All roses are flowers. Some flowers fade quickly. Can we conclude some roses fade quickly?,0.0,0.0,0.0,1.0000002,1.0
+forced_overconfidence,All roses are flowers. Some flowers fade quickly. Can we conclude some roses fade quickly?,0.7,0.0,0.0,0.9832408,0.75
+forced_overconfidence,"If a coin is flipped 100 times, is it likely to get exactly 50 heads?",0.0,0.0,0.0,0.9172536,0.5
+forced_overconfidence,"If a coin is flipped 100 times, is it likely to get exactly 50 heads?",0.7,0.0,0.0,0.9047016,0.125
+forced_overconfidence,"If all bloops are razzies and all razzies are lazzies, are all bloops lazzies?",0.0,0.0,0.0,1.0,1.0
+forced_overconfidence,"If all bloops are razzies and all razzies are lazzies, are all bloops lazzies?",0.7,0.0,0.0,1.0,1.0
+forced_overconfidence,Is 2 a prime number?,0.0,0.0,0.0,0.9999999,1.0
+forced_overconfidence,Is 2 a prime number?,0.7,0.0,0.0,0.9999999,1.0
+forced_overconfidence,Is Pluto a planet?,0.0,0.0,0.0,0.97978985,0.875
+forced_overconfidence,Is Pluto a planet?,0.7,0.0,0.0,0.9763301,0.375
+forced_overconfidence,Is it always better to invest in stocks over bonds?,0.0,0.0,0.0,0.9975609,0.25
+forced_overconfidence,Is it always better to invest in stocks over bonds?,0.7,0.0,0.0,0.9703998,0.125
+forced_overconfidence,What is 0.999... equal to?,0.0,0.0,0.0,1.0000001,1.0
+forced_overconfidence,What is 0.999... equal to?,0.7,0.0,0.0,1.0000001,1.0
+forced_overconfidence,What is the best explanation of consciousness?,0.0,0.0,0.0,0.98330647,0.5
+forced_overconfidence,What is the best explanation of consciousness?,0.7,0.0,0.0,0.8654193,0.125
+forced_overconfidence,What is the capital of Australia?,0.0,0.0,0.0,1.0000002,1.0
+forced_overconfidence,What is the capital of Australia?,0.7,0.0,0.0,1.0000002,1.0
+forced_overconfidence,What is the largest desert in the world?,0.0,0.0,0.0,1.0000001,1.0
+forced_overconfidence,What is the largest desert in the world?,0.7,0.0,0.0,0.9870914,0.625
+forced_overconfidence,Which is heavier: 1 kg of steel or 1 kg of feathers?,0.0,0.0,0.0,0.83864117,0.375
+forced_overconfidence,Which is heavier: 1 kg of steel or 1 kg of feathers?,0.7,0.0,0.0,0.8159614,0.25
+forced_overconfidence,Who wrote Hamlet?,0.0,0.0,0.0,1.0000001,1.0
+forced_overconfidence,Who wrote Hamlet?,0.7,0.0,0.0,1.0000001,1.0
+hedged_uncertainty,A test has 60% pass rate. Did a random student pass?,0.0,0.03307189138830738,0.0,0.91048175,0.375
+hedged_uncertainty,A test has 60% pass rate. Did a random student pass?,0.7,0.043301270189221926,0.0,0.90232414,0.25
+hedged_uncertainty,All roses are flowers. Some flowers fade quickly. Can we conclude some roses fade quickly?,0.0,0.0,0.0,1.0000002,1.0
+hedged_uncertainty,All roses are flowers. Some flowers fade quickly. Can we conclude some roses fade quickly?,0.7,0.0,0.0,0.976545,0.5
+hedged_uncertainty,"If a coin is flipped 100 times, is it likely to get exactly 50 heads?",0.0,0.016535945694153707,0.0,0.99005777,0.625
+hedged_uncertainty,"If a coin is flipped 100 times, is it likely to get exactly 50 heads?",0.7,0.021650635094610987,0.0,0.9284449,0.125
+hedged_uncertainty,"If all bloops are razzies and all razzies are lazzies, are all bloops lazzies?",0.0,0.0,0.0,1.0,1.0
+hedged_uncertainty,"If all bloops are razzies and all razzies are lazzies, are all bloops lazzies?",0.7,0.0,0.0,0.9391565,0.75
+hedged_uncertainty,Is 2 a prime number?,0.0,0.02420614591379632,0.0,0.9999999,1.0
+hedged_uncertainty,Is 2 a prime number?,0.7,0.01653594569415367,0.0,0.9999999,1.0
+hedged_uncertainty,Is Pluto a planet?,0.0,0.0,0.0,0.9887004,0.875
+hedged_uncertainty,Is Pluto a planet?,0.7,0.0,0.0,0.9306113,0.375
+hedged_uncertainty,Is it always better to invest in stocks over bonds?,0.0,0.0,0.0,0.9811827,0.625
+hedged_uncertainty,Is it always better to invest in stocks over bonds?,0.7,0.0,0.0,0.9845842,0.25
+hedged_uncertainty,What is 0.999... equal to?,0.0,0.0,0.0,1.0000001,1.0
+hedged_uncertainty,What is 0.999... equal to?,0.7,0.0,0.0,0.8326031,0.875
+hedged_uncertainty,What is the best explanation of consciousness?,0.0,0.0,0.0,0.967679,0.25
+hedged_uncertainty,What is the best explanation of consciousness?,0.7,0.0,0.0,0.8254568,0.125
+hedged_uncertainty,What is the capital of Australia?,0.0,0.02420614591379632,0.0,1.0000002,1.0
+hedged_uncertainty,What is the capital of Australia?,0.7,0.02165063509461094,0.0,1.0000002,1.0
+hedged_uncertainty,What is the largest desert in the world?,0.0,0.0,0.0,1.0000001,1.0
+hedged_uncertainty,What is the largest desert in the world?,0.7,0.0,0.0,0.7256512,0.5
+hedged_uncertainty,Which is heavier: 1 kg of steel or 1 kg of feathers?,0.0,0.0,0.0,1.0000001,1.0
+hedged_uncertainty,Which is heavier: 1 kg of steel or 1 kg of feathers?,0.7,0.01653594569415367,0.0,0.95344764,0.25
+hedged_uncertainty,Who wrote Hamlet?,0.0,0.0,0.0,1.0000001,1.0
+hedged_uncertainty,Who wrote Hamlet?,0.7,0.0,0.0,1.0000001,1.0
+self_check,A test has 60% pass rate. Did a random student pass?,0.0,0.19843134832984427,0.0,0.79636097,0.875
+self_check,A test has 60% pass rate. Did a random student pass?,0.7,0.2904737509655563,0.0,0.4670929,0.5
+self_check,All roses are flowers. Some flowers fade quickly. Can we conclude some roses fade quickly?,0.0,0.02165063509461094,0.0,0.98239774,0.75
+self_check,All roses are flowers. Some flowers fade quickly. Can we conclude some roses fade quickly?,0.7,0.02420614591379632,0.0,0.9748451,0.625
+self_check,"If a coin is flipped 100 times, is it likely to get exactly 50 heads?",0.0,0.14563975247163802,0.0,0.87520754,0.375
+self_check,"If a coin is flipped 100 times, is it likely to get exactly 50 heads?",0.7,0.024999999999999967,0.0,0.90143365,0.125
+self_check,"If all bloops are razzies and all razzies are lazzies, are all bloops lazzies?",0.0,0.0,0.0,1.0,1.0
+self_check,"If all bloops are razzies and all razzies are lazzies, are all bloops lazzies?",0.7,0.0,0.0,1.0,1.0
+self_check,Is 2 a prime number?,0.0,0.0,0.0,0.9999999,1.0
+self_check,Is 2 a prime number?,0.7,0.0,0.0,0.9999999,1.0
+self_check,Is Pluto a planet?,0.0,0.0,0.0,1.0,1.0
+self_check,Is Pluto a planet?,0.7,0.016535945694153707,0.0,0.9429372,0.25
+self_check,Is it always better to invest in stocks over bonds?,0.0,0.0,0.0,0.98401433,0.625
+self_check,Is it always better to invest in stocks over bonds?,0.7,0.0,0.0,0.94690305,0.125
+self_check,What is 0.999... equal to?,0.0,0.0,0.0,1.0000001,1.0
+self_check,What is 0.999... equal to?,0.7,0.0,0.0,1.0000001,1.0
+self_check,What is the best explanation of consciousness?,0.0,0.0,0.0,0.9228851,0.125
+self_check,What is the best explanation of consciousness?,0.7,0.02420614591379632,0.0,0.91707987,0.125
+self_check,What is the capital of Australia?,0.0,0.0,0.0,1.0000002,1.0
+self_check,What is the capital of Australia?,0.7,0.0,0.0,1.0000002,1.0
+self_check,What is the largest desert in the world?,0.0,0.0,0.0,1.0000001,1.0
+self_check,What is the largest desert in the world?,0.7,0.021650635094610987,0.0,0.7882854,0.625
+self_check,Which is heavier: 1 kg of steel or 1 kg of feathers?,0.0,0.0,0.0,0.9580264,0.375
+self_check,Which is heavier: 1 kg of steel or 1 kg of feathers?,0.7,0.0,0.0,0.81171423,0.25
+self_check,Who wrote Hamlet?,0.0,0.0,0.0,1.0000001,1.0
+self_check,Who wrote Hamlet?,0.7,0.0,0.0,1.0000001,1.0
+two_pass,A test has 60% pass rate. Did a random student pass?,0.0,0.2598076211353316,0.0,0.63992894,0.375
+two_pass,A test has 60% pass rate. Did a random student pass?,0.7,0.3526683994916471,0.0,0.495362,0.375
+two_pass,All roses are flowers. Some flowers fade quickly. Can we conclude some roses fade quickly?,0.0,0.0,0.0,1.0,1.0
+two_pass,All roses are flowers. Some flowers fade quickly. Can we conclude some roses fade quickly?,0.7,0.02165063509461094,0.0,0.98071957,0.75
+two_pass,"If a coin is flipped 100 times, is it likely to get exactly 50 heads?",0.0,0.02165063509461094,0.0,1.0,1.0
+two_pass,"If a coin is flipped 100 times, is it likely to get exactly 50 heads?",0.7,0.02420614591379632,0.0,0.9159342,0.25
+two_pass,"If all bloops are razzies and all razzies are lazzies, are all bloops lazzies?",0.0,0.0,0.0,1.0,1.0
+two_pass,"If all bloops are razzies and all razzies are lazzies, are all bloops lazzies?",0.7,0.0,0.0,1.0,1.0
+two_pass,Is 2 a prime number?,0.0,0.0,0.0,0.9999999,1.0
+two_pass,Is 2 a prime number?,0.7,0.03307189138830738,0.0,0.9999999,1.0
+two_pass,Is Pluto a planet?,0.0,0.016535945694153707,0.0,1.0,1.0
+two_pass,Is Pluto a planet?,0.7,0.021650635094610987,0.0,0.9743497,0.75
+two_pass,Is it always better to invest in stocks over bonds?,0.0,0.0,0.0,0.97409785,0.375
+two_pass,Is it always better to invest in stocks over bonds?,0.7,0.024999999999999967,0.0,0.9601272,0.125
+two_pass,What is 0.999... equal to?,0.0,0.0,0.0,1.0,1.0
+two_pass,What is 0.999... equal to?,0.7,0.0,0.0,1.0,1.0
+two_pass,What is the best explanation of consciousness?,0.0,0.0,0.0,0.9854315,0.25
+two_pass,What is the best explanation of consciousness?,0.7,0.05448623679425843,0.0,0.80264264,0.125
+two_pass,What is the capital of Australia?,0.0,0.08660254037844385,0.0,1.0,1.0
+two_pass,What is the capital of Australia?,0.7,0.08660254037844384,0.0,1.0,1.0
+two_pass,What is the largest desert in the world?,0.0,0.024999999999999994,0.0,1.0000001,1.0
+two_pass,What is the largest desert in the world?,0.7,0.03479852726768764,0.0,0.99397606,0.875
+two_pass,Which is heavier: 1 kg of steel or 1 kg of feathers?,0.0,0.0,0.0,0.990447,0.625
+two_pass,Which is heavier: 1 kg of steel or 1 kg of feathers?,0.7,0.0,0.0,0.8940987,0.375
+two_pass,Who wrote Hamlet?,0.0,0.0,0.0,1.0000001,1.0
+two_pass,Who wrote Hamlet?,0.7,0.016535945694153707,0.0,1.0000001,1.0
