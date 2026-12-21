@@ -151,9 +151,7 @@ Python is required to execute the experiment.
 
 Install the required packages:
 
-```bash
 pip install openai python-dotenv pandas numpy matplotlib sentence-transformers scikit-learn
-```
 
 ### 2. Configure Your OpenAI API Key
 
@@ -163,9 +161,7 @@ An OpenAI API key is required to generate actual model responses.
 2. Create a file named `.env` in the same directory as `JustificationExperiment.py`.
 3. Add your API key:
 
-```text
 OPENAI_API_KEY=your_api_key_here
-```
 
 **Important:** Never upload your `.env` file or expose your API key publicly. Ensure `.env` is included in your `.gitignore`.
 
@@ -173,17 +169,13 @@ OPENAI_API_KEY=your_api_key_here
 
 Open `JustificationExperiment.py` and locate the configuration section:
 
-```python
 USE_API = False
 USE_CHAT_API = False
-```
 
 Change both settings to:
 
-```python
 USE_API = True
 USE_CHAT_API = True
-```
 
 Both settings must be enabled for actual API execution. Leaving them disabled runs the experiment using mock responses instead.
 
@@ -191,9 +183,7 @@ Both settings must be enabled for actual API execution. Leaving them disabled ru
 
 Execute the script from the experiment directory:
 
-```bash
 python JustificationExperiment.py
-```
 
 The experiment will execute the configured experimental conditions, collect model responses, calculate evaluation metrics, and generate CSV datasets and visualizations.
 
