@@ -106,7 +106,7 @@ For semantic comparison, the experiment uses the `all-MiniLM-L6-v2` sentence-tra
 
 The experiment produces datasets and visualizations that allow the different prompting strategies and temperature settings to be compared.
 
-Results are organized in the `final_trial/` directory.
+Results are organized in the original_results directory.
 
 The analysis considers accuracy, confidence calibration, response consistency, and semantic stability as distinct dimensions of model behavior. This distinction is central to the research: evaluating an AI system requires more than determining whether its individual responses are correct.
 
