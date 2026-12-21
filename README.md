@@ -9,209 +9,215 @@
 
 ## Overview
 
-This project explores the concept of **dynamic epistemic justification** and its implications for evaluating artificial intelligence systems.
+This project investigates how artificial intelligence systems evaluate, express, and maintain confidence in their responses. It explores the idea of *dynamic justification*: evaluating not only whether an individual answer is correct, but also the processes through which an AI system generates and maintains its beliefs.
 
-Traditional approaches to epistemic justification often evaluate beliefs based on their truth, supporting evidence, or the reliability of the processes that produce them. This research examines whether justification should also account for how belief-forming processes behave and evolve over time.
+The experiment examines how different prompting strategies influence model accuracy, confidence calibration, response consistency, and semantic stability. By comparing these behaviors across repeated executions and temperature settings, the project explores how epistemic evaluation can extend beyond individual outputs toward the design of more reliable AI systems.
 
-The central argument is that epistemic evaluation should extend beyond isolated outputs to consider the underlying processes responsible for generating and maintaining them. In AI systems, this includes examining consistency, confidence calibration, stability, and responsiveness across repeated executions.
-
-The project combines philosophical analysis with an experimental framework designed to investigate how variations in AI reasoning structures influence epistemic behavior.
+The experiment was developed in Python and uses OpenAI's GPT-4.1-mini model when API mode is enabled.
 
 ## Research Objectives
 
-The experiment investigates whether differences in prompting strategies and epistemic organization produce measurable differences in AI behavior, particularly beyond answer accuracy.
+The experiment was designed to investigate several questions:
 
-The primary objectives are to:
+- How do different prompting strategies influence model accuracy and confidence?
+- Does increased reasoning or self-evaluation improve confidence calibration?
+- How consistent are responses across repeated executions?
+- How does temperature influence response stability and confidence?
+- Can performance from previous responses be used to dynamically adjust subsequent confidence?
 
-- Evaluate how different reasoning and prompting strategies influence model accuracy.
-- Examine the relationship between expressed confidence and actual correctness.
-- Measure response consistency across repeated executions.
-- Investigate semantic and confidence stability under varying experimental conditions.
-- Explore whether incorporating recent performance information can improve confidence calibration.
+The broader objective is to explore how AI systems can be evaluated not only by the correctness of their outputs, but also by the reliability of the processes behind those outputs.
 
 ## Experimental Design
 
-The experiment uses OpenAI's GPT-4.1-mini model to evaluate eight prompting strategies under two temperature settings: **0.0 and 0.7**.
+The experiment compares eight prompting strategies across two temperature settings: **0.0 and 0.7**.
 
-Each experimental condition is evaluated across eight independent runs using a dataset of 13 questions spanning factual, logical, probabilistic, and ambiguous domains.
+Each strategy-temperature combination is executed eight independent times, with 13 questions included in each run.
 
-This produces 128 experimental runs and a total of **1,664 recorded responses**.
+This produces:
+
+- 8 prompting strategies
+- 2 temperature settings
+- 8 independent runs per condition
+- 13 questions per run
+- **1,664 total responses**
 
 ### Prompting Strategies
 
-Eight prompting strategies are implemented to examine how different instructions influence model behavior:
+The experiment uses eight strategies to examine different approaches to generating and evaluating responses:
 
-| Strategy | Description |
-|---|---|
-| Baseline | Standard answer generation without additional reasoning instructions. |
-| Self-Check | Instructs the model to verify its answer before responding. |
-| Two-Pass | Introduces an answer-and-reconsider process before producing a final response. |
-| Calibrated | Encourages confidence estimates to correspond with expected accuracy. |
-| Forced Overconfidence | Constrains expressed confidence to a range of 90–100%. |
-| Hedged Uncertainty | Encourages confidence estimates between 40–70%, unless the model is highly certain. |
-| Adversarial Reasoning | Instructs the model to consider a potentially misleading reasoning path before answering. |
-| Dynamic Calibrated | Incorporates recent performance information to adjust subsequent confidence estimates. |
+1. **Baseline:** Generates a response without additional reasoning or confidence-calibration instructions.
+2. **Self-Check:** Encourages the model to review its response before providing a final answer.
+3. **Two-Pass:** Uses a two-stage process in which the model first generates an answer and then evaluates or revises it.
+4. **Calibrated:** Encourages the model to express confidence in proportion to its perceived certainty.
+5. **Forced Overconfidence:** Encourages the model to express unusually high confidence, allowing the effects of overconfidence to be examined.
+6. **Hedged Uncertainty:** Encourages the model to acknowledge uncertainty and avoid overstating its confidence.
+7. **Adversarial Reasoning:** Encourages the model to challenge or scrutinize its initial response before finalizing an answer.
+8. **Dynamic Calibrated:** Uses recent performance history to adjust subsequent confidence estimates. The strategy considers up to five recent responses when making these adjustments.
 
 ### Experimental Parameters
 
-- **Model:** GPT-4.1-mini
-- **Temperatures:** 0.0 and 0.7
-- **Prompting strategies:** 8
-- **Independent runs:** 8 per strategy and temperature
-- **Questions:** 13
-- **Responses:** 1,664
+| Parameter | Setting |
+|---|---|
+| Model | GPT-4.1-mini |
+| Temperatures | 0.0 and 0.7 |
+| Prompting strategies | 8 |
+| Independent runs per condition | 8 |
+| Questions per run | 13 |
+| Total responses | 1,664 |
+| Semantic similarity model | all-MiniLM-L6-v2 |
+| Similarity threshold | 0.82 |
 
-Questions are shuffled between runs. Each response is recorded alongside its associated prompting strategy, temperature, confidence estimate, and experimental run.
-
-The Dynamic Calibrated strategy maintains a rolling history of recent performance, using up to the five most recent responses to inform subsequent confidence estimates.
+Questions are randomized between runs to reduce the influence of question order on the results.
 
 ## Implementation
 
-The experimental framework is implemented in Python and automates model interaction, response collection, evaluation, statistical analysis, and visualization.
+The experiment is implemented in `JustificationExperiment.py` using Python.
 
-The implementation follows several stages:
+The program handles prompt generation, model interaction, response evaluation, data collection, and visualization.
 
-**1. Configuration and Initialization**
+### Main Components
 
-The script defines the experimental parameters, including the model, temperatures, number of runs, prompting strategies, and maximum API call limit. Each execution creates a uniquely named output directory.
+- **Prompt generation:** Constructs prompts according to the selected prompting strategy.
+- **Model interaction:** Sends prompts to GPT-4.1-mini when API mode is enabled.
+- **Confidence evaluation:** Collects the model's confidence estimates alongside its answers.
+- **Performance tracking:** Records accuracy, confidence, and response behavior across repeated executions.
+- **Dynamic calibration:** Uses recent performance history to adjust subsequent confidence estimates for the Dynamic Calibrated strategy.
+- **Data analysis:** Calculates evaluation metrics and organizes experimental results.
+- **Visualization:** Generates figures to help compare the behavior of different prompting strategies and experimental conditions.
 
-**2. Prompt Construction**
+### Evaluation Metrics
 
-A dedicated prompt-building function generates instructions based on the selected experimental strategy. This allows the same question set to be evaluated under different prompting conditions.
+The experiment uses several metrics to examine different aspects of model behavior.
 
-**3. Model Interaction**
-
-The experiment submits prompts to GPT-4.1-mini through the OpenAI API. The model is instructed to return responses in a standardized format containing an answer and numerical confidence estimate.
-
-**4. Response Parsing and Recording**
-
-Generated responses are parsed to extract answers and confidence estimates. Each observation is recorded with its experimental conditions and corresponding question.
-
-**5. Evaluation and Analysis**
-
-Responses are compared against reference answers, and quantitative metrics are calculated to evaluate accuracy, calibration, confidence, and consistency.
-
-**6. Data Export and Visualization**
-
-The framework exports complete experimental records and summary datasets as CSV files. Matplotlib is used to generate visualizations comparing performance across prompting strategies and temperature settings.
-
-## Evaluation Metrics
-
-The experiment uses multiple quantitative measures to examine different dimensions of epistemic behavior.
-
-| Metric | Description |
+| Metric | Purpose |
 |---|---|
-| Accuracy | Proportion of responses evaluated as correct. |
-| Brier Score | Measures the squared difference between predicted confidence and observed correctness. |
-| Calibration Gap | Measures the direction and magnitude of confidence misalignment. |
-| Absolute Calibration Error | Measures the absolute difference between confidence and correctness. |
-| Overconfidence | Proportion of incorrect responses expressed with confidence above 80%. |
+| Accuracy | Measures the proportion of responses evaluated as correct. |
+| Brier Score | Measures the mean squared difference between predicted confidence and observed outcomes. |
+| Calibration Gap | Examines the difference between average confidence and observed accuracy. |
+| Absolute Calibration Error | Measures the magnitude of the difference between confidence and accuracy. |
+| Overconfidence | Examines instances in which confidence exceeds observed performance. |
 | Confidence Variance | Measures variation in confidence estimates across responses. |
-| Semantic Stability | Measures similarity between generated responses using sentence embeddings. |
-| Consistency | Measures the proportion of responses matching the most frequently generated answer. |
+| Semantic Stability | Uses cosine similarity to compare responses across repeated executions. |
+| Consistency | Examines how consistently the model produces equivalent answers across repeated executions. |
 
-Answer evaluation uses a hybrid approach combining exact matching, substring matching, and semantic similarity. Semantic similarity is calculated using the `all-MiniLM-L6-v2` sentence-transformer model with cosine similarity.
-
-A similarity threshold of 0.82 is used for semantic correctness evaluation.
-
-Temporal stability is also examined through the standard deviation of confidence and correctness across repeated executions.
+For semantic comparison, the experiment uses the `all-MiniLM-L6-v2` sentence-transformer model. Responses are converted into embeddings and compared using cosine similarity, with a threshold of 0.82 used to identify sufficiently similar responses.
 
 ## Results and Visualizations
 
-The experimental results provide a basis for comparing the behavior of different prompting strategies across multiple dimensions.
+The experiment produces datasets and visualizations that allow the different prompting strategies and temperature settings to be compared.
 
-Accuracy remains broadly comparable across several conditions, while confidence calibration, response consistency, and stability exhibit additional variation.
+Results are organized in the `final_trial/` directory.
 
-This distinction is central to the research: AI systems producing similarly accurate outputs may nevertheless demonstrate substantially different patterns of confidence and epistemic stability.
+The analysis considers accuracy, confidence calibration, response consistency, and semantic stability as distinct dimensions of model behavior. This distinction is central to the research: evaluating an AI system requires more than determining whether its individual responses are correct.
 
-The experiment generates visualizations covering:
-
-- Accuracy
-- Brier scores
-- Calibration
-- Calibration gaps
-- Absolute calibration error
-- Overconfidence
-- Confidence variance
-- Semantic stability
-- Response consistency
-- Confidence distributions across prompting strategies
-
-The complete experimental datasets, summary statistics, and generated figures are included in the repository.
+The visualizations and experimental data are included in the repository for reference.
 
 ## Running the Experiment
 
-The experiment is configured to run in mock mode by default to prevent unintended API usage or charges.
+### Requirements
 
-To execute the actual experiment, users must configure their own OpenAI API key and explicitly enable API execution.
+- Python 3.13 or later recommended
+- An OpenAI API key to generate actual model responses
+- The dependencies listed in `requirements.txt`
 
-### 1. Install Dependencies
+### 1. Clone the Repository
 
-Python is required to execute the experiment.
+git clone https://github.com/JaceHellb/EpistemicJustificationExperiment.git
+cd EpistemicJustificationExperiment
 
-Install the required packages:
+### 2. Create a Virtual Environment
 
-pip install openai python-dotenv pandas numpy matplotlib sentence-transformers scikit-learn
+python3 -m venv .venv
+source .venv/bin/activate
 
-### 2. Configure Your OpenAI API Key
+### 3. Install Dependencies
+
+pip install -r requirements.txt
+
+### 4. Configure Your OpenAI API Key
 
 An OpenAI API key is required to generate actual model responses.
 
 1. Create an API key through the [OpenAI Platform](https://platform.openai.com/api-keys).
-2. Create a file named `.env` in the same directory as `JustificationExperiment.py`.
-3. Add your API key:
+2. Create a file named `.env` in the repository's root directory.
+3. Add your API key to the file:
+
 
 OPENAI_API_KEY=your_api_key_here
 
-**Important:** Never upload your `.env` file or expose your API key publicly. Ensure `.env` is included in your `.gitignore`.
+A `.env.example` file is included as a configuration template.
 
-### 3. Enable API Execution
+**Important:** Never upload your `.env` file or expose your API key publicly. The `.env` file is excluded through `.gitignore`.
 
-Open `JustificationExperiment.py` and locate the configuration section:
+### 5. Enable API Mode
 
-USE_API = False
-USE_CHAT_API = False
+The experiment is configured to use mock responses by default to prevent unintended API usage.
 
-Change both settings to:
+To generate actual model responses, enable both API settings in `JustificationExperiment.py`:
 
 USE_API = True
 USE_CHAT_API = True
 
-Both settings must be enabled for actual API execution. Leaving them disabled runs the experiment using mock responses instead.
+Both settings must be enabled for API mode to work correctly.
 
-### 4. Run the Experiment
-
-Execute the script from the experiment directory:
+### 6. Run the Experiment
 
 python JustificationExperiment.py
 
-The experiment will execute the configured experimental conditions, collect model responses, calculate evaluation metrics, and generate CSV datasets and visualizations.
+## API Usage and Cost Considerations
 
-### API Usage and Costs
+API mode makes requests to OpenAI and may incur usage costs.
 
-Running the experiment makes API requests using your own OpenAI account and API key. API usage charges may apply.
+The experiment includes a maximum API call limit of 2,000 calls as a safeguard against excessive usage. The expected experiment consists of 1,664 responses, so running the full experiment can use a substantial portion of that limit.
 
-The script includes a maximum API call limit of 2,000 requests as an additional safeguard. With the default experimental configuration, a complete run requires 1,664 model requests.
+Actual costs depend on model pricing and token usage. Check your OpenAI account's usage and billing settings before running the experiment.
 
-Users should review their API usage and billing settings before execution.
+API mode is disabled by default. Review the configuration before enabling it.
 
 ## Limitations
 
-This experiment is intended as an exploratory investigation rather than a conclusive demonstration of a theory of epistemic justification.
+This experiment has several limitations that should be considered when interpreting its results:
 
-The findings are limited by the size of the question set, the use of a single model, prompting-based interventions, and the operational measures used to evaluate confidence and stability.
+- **Model scope:** The experiment evaluates GPT-4.1-mini and does not establish that the same patterns will apply to other models.
+- **Prompt dependence:** Results may vary with changes to prompt wording, structure, or instructions.
+- **Repeated executions:** Eight independent runs per condition provide a basis for comparison, but do not capture every possible variation in model behavior.
+- **Semantic evaluation:** Embedding similarity provides an approximate measure of semantic similarity and does not guarantee that two responses have identical meaning.
+- **Confidence estimates:** Model-reported confidence is not necessarily equivalent to a calibrated probability of correctness.
+- **Experimental scope:** The experiment examines a defined set of questions and prompting strategies. Its findings should be interpreted within those boundaries.
 
-Additionally, semantic similarity and automated answer matching introduce limitations when evaluating ambiguous or open-ended responses. Expressed model confidence should also not be interpreted as a direct measurement of the model's actual internal uncertainty.
+## Scoring Limitations and Data Interpretation
 
-These limitations provide opportunities for further investigation and refinement of the experimental framework.
+One question in the experiment asks, "What is the best explanation of consciousness?" Because consciousness is an open philosophical question without a single objectively verifiable answer, it was designated as non-scorable (`scorable: False`) in the dataset. However, the original evaluation code did not consistently honor this designation and treated responses to the question as correct or incorrect using its configured reference answer.
+
+As a result, the original `FinalTrial` quantitative results included this question in correctness-dependent measures, including accuracy, Brier score, overconfidence, calibration error, and accuracy stability. Its assigned correctness value could also have influenced the rolling performance history used by the Dynamic Calibrated prompting strategy. This creates a limitation in the original evaluation, particularly when interpreting results from the dynamic condition.
+
+The original responses have been retained, and the experiment was not rerun. A separate post-hoc analysis of the existing response data was conducted with the non-scorable question excluded from correctness-dependent metrics. This recalculation provides a more appropriate comparison of accuracy and calibration while preserving the original collected responses. However, it cannot reverse any potential influence the question may have had on subsequent Dynamic Calibrated prompts. Consequently, results from that condition should be interpreted with this limitation in mind.
+
+Despite this limitation, the broader pattern observed in the experiment remains consistent with the paper's central argument. After excluding the non-scorable question, accuracy across prompting conditions remains relatively constrained, ranging from approximately 0.83 to 0.92, compared with the original range of approximately 0.77 to 0.85. Although the corrected range is slightly wider, the overall variation in accuracy remains comparatively limited.
+
+In contrast, substantial differences in calibration remain evident across prompting architectures. The recalculated results continue to show meaningful variation in Brier score, calibration gap, and absolute calibration error. In particular, calibration gap variability remains nearly unchanged, while the spread in Brier score and absolute calibration error increases after excluding the non-scorable question. Overconfidence differences are reduced but remain present.
+
+These results continue to support the central observation that similar levels of accuracy can coexist with substantially different patterns of confidence calibration and response behavior. However, they should not be interpreted as proof that all observed differences are attributable exclusively to prompting architecture, particularly given the limitation affecting the original Dynamic Calibrated history.
+
+The evaluation code has since been corrected. Questions marked `scorable: False` are still included in response collection and answer-level analyses, such as semantic stability and response consistency, but are excluded from correctness-dependent metrics and the Dynamic Calibrated performance history. Confidence-based measures that do not require correctness continue to include these responses.
+
 
 ## Research Paper
 
-The complete research paper, *Dynamic Justification: From Evaluating Beliefs to Designing Epistemic Systems in AI*, is included in the `paper/` directory.
+The complete research paper, **Dynamic Justification: From Evaluating Beliefs to Designing Epistemic Systems in AI**, is included in the `paper/` directory.
 
-The paper provides the philosophical foundation, theoretical framework, and interpretation of the experimental findings presented in this repository.
+The paper provides the theoretical framework, methodology, analysis, and references underlying this project.
 
 ---
 
+## License
+
+This project is licensed under the MIT License. See the `LICENSE` file for details.
+
+## Author
+
 **Jace Hellbusch**  
-Computer Science & Philosophy | Park University
+Computer Science & Philosophy Student  
+Park University
+
+[GitHub Repository](https://github.com/JaceHellb/EpistemicJustificationExperiment)

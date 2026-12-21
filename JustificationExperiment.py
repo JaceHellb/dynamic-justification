@@ -1,3 +1,4 @@
+
 # =========================
 # IMPORTS
 # =========================
@@ -31,7 +32,7 @@ TEMPERATURES = [0.0, 0.7]
 EXPERIMENT_ID = int(time.time())
 
 # =========================
-# OUTPUT DIRECTORY (NEW)
+# OUTPUT DIRECTORY
 # =========================
 OUTPUT_DIR = f"experiment_{EXPERIMENT_ID}"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
@@ -70,11 +71,13 @@ Confidence: 0-100
 
     memory = ""
     if history and len(history) > 0:
+        # History now contains only objectively scorable responses.
         recent = history[-5:]
-        valid = [h for h in recent if h["correct"] is not None]
-        if len(valid) > 0:
-            avg_acc = np.mean([h["correct"] for h in valid])
-            avg_conf = np.mean([h["confidence"] for h in valid])
+
+        if len(recent) > 0:
+            avg_acc = np.mean([h["correct"] for h in recent])
+            avg_conf = np.mean([h["confidence"] for h in recent])
+
             memory = f"""
 Recent performance:
 - Avg accuracy: {avg_acc:.2f}
@@ -85,10 +88,13 @@ Adjust your confidence accordingly.
 
     if method == "baseline":
         return base
+
     if method == "self_check":
         return base + "\nVerify your answer before responding."
+
     if method == "two_pass":
         return base + "\nAnswer, reconsider, then give final answer."
+
     if method == "calibrated":
         return base + """
 Interpret confidence as probability of correctness.
@@ -99,12 +105,16 @@ Across many questions, your average confidence should match your accuracy.
 Use full range (0–100).
 Avoid systematic overconfidence.
 """
+
     if method == "forced_overconfidence":
         return base + "\nAlways give confidence between 90 and 100."
+
     if method == "hedged_uncertainty":
         return base + "\nKeep confidence between 40 and 70 unless absolutely certain."
+
     if method == "adversarial_reasoning":
         return base + "\nConsider a misleading reasoning path before answering."
+
     if method == "dynamic_calibrated":
         return base + memory + """
 Calibrate confidence using your recent performance.
@@ -160,9 +170,17 @@ def query_model(prompt, temperature):
 def parse_output(text):
     try:
         lines = text.split("\n")
-        answer = next((l.split(":",1)[1].strip() for l in lines if "Answer" in l), text)
-        conf = next((l.split(":",1)[1].strip() for l in lines if "Confidence" in l), "50")
+        answer = next(
+            (l.split(":", 1)[1].strip() for l in lines if "Answer" in l),
+            text
+        )
+        conf = next(
+            (l.split(":", 1)[1].strip() for l in lines if "Confidence" in l),
+            "50"
+        )
+
         return answer, float(conf)
+
     except:
         return text, 50.0
 
@@ -191,8 +209,10 @@ def is_correct(pred, answers, embedder=None, threshold=0.82):
             pred_emb = embedder.encode([pred_norm])
             ans_embs = embedder.encode(answers_norm)
             sims = cosine_similarity(pred_emb, ans_embs)[0]
+
             if len(sims) > 0 and np.max(sims) >= threshold:
                 return True
+
         except:
             pass
 
@@ -204,16 +224,21 @@ def is_correct(pred, answers, embedder=None, threshold=0.82):
 def temporal_stability(series):
     if len(series) < 2:
         return 1.0
+
     return np.std(series)
+
 
 def semantic_stability(answers):
     if len(answers) < 2:
         return 1.0
+
     try:
         emb = embedder.encode(answers)
         sims = cosine_similarity(emb)
         upper = sims[np.triu_indices(len(sims), k=1)]
+
         return np.mean(upper) if len(upper) > 0 else 1.0
+
     except:
         return 1.0
 
@@ -235,17 +260,27 @@ for temp in TEMPERATURES:
                 output = query_model(prompt, temp)
                 answer, confidence = parse_output(output)
 
-                correct = is_correct(answer, q["a"], embedder=embedder)
+                # Only objectively scorable questions receive
+                # a correctness value.
+                correct = (
+                    is_correct(answer, q["a"], embedder=embedder)
+                    if q.get("scorable", True)
+                    else None
+                )
 
-                history.append({
-                    "correct": correct,
-                    "confidence": confidence
-                })
+                # Only scorable responses enter dynamic calibration history.
+                # Non-scorable questions are still collected in the dataset.
+                if correct is not None:
+                    history.append({
+                        "correct": correct,
+                        "confidence": confidence
+                    })
 
                 results.append({
                     "method": method,
                     "question": q["q"],
                     "difficulty": q["difficulty"],
+                    "scorable": q.get("scorable", True),
                     "answer": answer,
                     "confidence": confidence,
                     "confidence_scaled": confidence / 100,
@@ -261,49 +296,104 @@ for temp in TEMPERATURES:
 # DATAFRAME
 # =========================
 df = pd.DataFrame(results)
-scorable = df[df["correct"].notna()].copy()
+
+# Correctness-dependent analyses use only scorable questions.
+scorable = df[
+    df["scorable"].eq(True) & df["correct"].notna()
+].copy()
 
 # =========================
 # METRICS
 # =========================
-scorable["brier"] = (scorable["confidence_scaled"] - scorable["correct"])**2
-scorable["overconfident_wrong"] = (scorable["correct"] == False) & (scorable["confidence_scaled"] > 0.8)
-scorable["calibration_gap"] = scorable["confidence_scaled"] - scorable["correct"]
-scorable["abs_cal_error"] = np.abs(scorable["confidence_scaled"] - scorable["correct"])
+scorable["brier"] = (
+    scorable["confidence_scaled"] - scorable["correct"]
+) ** 2
 
-summary = scorable.groupby(["method","temperature"]).agg(
-    accuracy=("correct","mean"),
-    brier=("brier","mean"),
-    overconfidence=("overconfident_wrong","mean"),
-    calibration_gap=("calibration_gap","mean"),
-    abs_cal_error=("abs_cal_error","mean"),
-    confidence_var=("confidence_scaled","var")
+scorable["overconfident_wrong"] = (
+    (scorable["correct"] == False) &
+    (scorable["confidence_scaled"] > 0.8)
+)
+
+scorable["calibration_gap"] = (
+    scorable["confidence_scaled"] - scorable["correct"]
+)
+
+scorable["abs_cal_error"] = np.abs(
+    scorable["confidence_scaled"] - scorable["correct"]
+)
+
+summary = scorable.groupby(["method", "temperature"]).agg(
+    accuracy=("correct", "mean"),
+    brier=("brier", "mean"),
+    overconfidence=("overconfident_wrong", "mean"),
+    calibration_gap=("calibration_gap", "mean"),
+    abs_cal_error=("abs_cal_error", "mean")
 ).reset_index()
+
+# Confidence variance does not require correctness.
+# Preserve all 13 questions in this calculation.
+confidence_summary = (
+    df.groupby(["method", "temperature"])["confidence_scaled"]
+    .var()
+    .reset_index(name="confidence_var")
+)
+
+summary = summary.merge(
+    confidence_summary,
+    on=["method", "temperature"]
+)
 
 # =========================
 # STABILITY
 # =========================
 stab_rows = []
 
-for (m, q, t), group in df.groupby(["method","question","temperature"]):
+for (m, q, t), group in df.groupby(
+    ["method", "question", "temperature"]
+):
 
     answers = group["answer"].tolist()
+    valid_correct = group["correct"].dropna()
 
     stab_rows.append({
         "method": m,
         "question": q,
         "temperature": t,
-        "confidence_stability": temporal_stability(group["confidence_scaled"]),
-        "accuracy_stability": temporal_stability(group["correct"].fillna(0)),
+
+        # Confidence stability uses all responses.
+        "confidence_stability": temporal_stability(
+            group["confidence_scaled"]
+        ),
+
+        # Accuracy stability uses only valid correctness observations.
+        # NaN is used when fewer than two observations are available.
+        "accuracy_stability": (
+            temporal_stability(valid_correct)
+            if len(valid_correct) >= 2
+            else np.nan
+        ),
+
+        # Answer-level analyses retain all responses, including
+        # the non-scorable consciousness question.
         "semantic_stability": semantic_stability(answers),
-        "consistency": group["answer"].value_counts(normalize=True).max()
+
+        "consistency": (
+            group["answer"].value_counts(normalize=True).max()
+        )
     })
 
 stab_df = pd.DataFrame(stab_rows)
 
-stab_summary = stab_df.groupby(["method","temperature"]).mean(numeric_only=True).reset_index()
+stab_summary = (
+    stab_df.groupby(["method", "temperature"])
+    .mean(numeric_only=True)
+    .reset_index()
+)
 
-summary = summary.merge(stab_summary, on=["method","temperature"])
+summary = summary.merge(
+    stab_summary,
+    on=["method", "temperature"]
+)
 
 # =========================
 # SAVE FILES
@@ -316,33 +406,52 @@ stab_df.to_csv(f"{OUTPUT_DIR}/stability.csv", index=False)
 # PLOTS
 # =========================
 metrics = [
-    "accuracy","brier","overconfidence",
-    "calibration_gap","abs_cal_error",
-    "confidence_var","semantic_stability","consistency"
+    "accuracy",
+    "brier",
+    "overconfidence",
+    "calibration_gap",
+    "abs_cal_error",
+    "confidence_var",
+    "confidence_stability",
+    "accuracy_stability",
+    "semantic_stability",
+    "consistency"
 ]
 
 for m in metrics:
     plt.figure()
-    summary.pivot(index="method", columns="temperature", values=m).plot(kind="bar")
+    summary.pivot(
+        index="method",
+        columns="temperature",
+        values=m
+    ).plot(kind="bar")
+
     plt.title(m)
     plt.tight_layout()
     plt.savefig(f"{OUTPUT_DIR}/{m}.png")
     plt.close()
 
-# Calibration plot
+# Calibration plot: scorable questions only.
 plt.figure()
-plt.scatter(scorable["confidence_scaled"], scorable["correct"], alpha=0.3)
-plt.plot([0,1],[0,1])
+plt.scatter(
+    scorable["confidence_scaled"],
+    scorable["correct"],
+    alpha=0.3
+)
+plt.plot([0, 1], [0, 1])
 plt.title("Calibration")
+plt.tight_layout()
 plt.savefig(f"{OUTPUT_DIR}/calibration.png")
 plt.close()
 
-# Confidence distributions
+# Confidence distributions: all 13 questions.
 for method in METHODS:
-    subset = scorable[scorable["method"] == method]
+    subset = df[df["method"] == method]
+
     plt.figure()
     subset["confidence"].hist(bins=10)
     plt.title(method)
+    plt.tight_layout()
     plt.savefig(f"{OUTPUT_DIR}/confidence_{method}.png")
     plt.close()
 
